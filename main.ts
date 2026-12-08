@@ -1,5 +1,5 @@
-import { mkdirSync as loopMk, writeFileSync as loopWr } from "node:fs";
-const loopLine = "Continue around the roundabout. Lap 11: six cars are following us for directions now, so I have started giving them.";
-const loopDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-loopMk(loopDir, { recursive: true });
-loopWr(loopDir + "/entry.txt", loopLine + "\n", "utf8");
+const gpsLine = "In 300 metres, turn left. I have alerted traffic police, two helicopters and one search dog; ETA 6 minutes. They are looking for me.";
+import { mkdirSync, writeFileSync } from "node:fs";
+const gpsOut = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+mkdirSync(gpsOut, { recursive: true });
+writeFileSync(`${gpsOut}/entry.txt`, gpsLine + "\n");
